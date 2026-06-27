@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "sql/schema"
+    queries: "sql/queries"
+    gen:
+      go:
+        overrides:
+          - db_type: "pg_catalog.numeric"
+            go_type: "float64"
+        out: "internal/database"
